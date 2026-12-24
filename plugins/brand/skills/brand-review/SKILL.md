@@ -53,6 +53,9 @@ can't judge.
    justified, footer "poeticsvr.com · Confidential", the closing page offers only the email.
    Proposals: no cover or closing page, the price never guessed, the date and scope disclaimer in
    the footer.
+   Co-branded decks (`guides/cobranded-decks.md`): the partner's colours, a tinted cover photo and
+   headings without a full stop are correct there, not findings. Check the logo is unaltered, each
+   image matches its page, and credits sit beside the photos.
 4. **Voice:** website voice, headings as short plain sentences with a full stop, no em dashes,
    no stock phrases from `anti-slop.md`.
 

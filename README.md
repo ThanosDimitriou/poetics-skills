@@ -102,8 +102,8 @@ fabric-master/           Workable's reference marketplace (untouched, for inspir
 Decks, proposals, documents and social assets follow the Poetics Website's design system
 (`brand-kit/design-system.md`, since November 2026): off-white paper and ink, light by default,
 Instrument Serif and Inter Tight, aperture-shaped photographs, one voice
-(`guides/writing-on-brand-copy.md`). Decks come in three variants (standard, curation,
-proposal); every proposal is a practical A4 quote sheet; documents are A4 reports and
+(`guides/writing-on-brand-copy.md`). Decks come in four variants (standard, curation,
+co-branded, proposal); every proposal is a practical A4 quote sheet; documents are A4 reports and
 one-pagers. `build-deck.py --check` renders every page and reports overflow and spacing problems.
 
 The social studio (feed posts, carousels and stories in all three feed styles, by hand) and the video

@@ -123,7 +123,10 @@ def generate_branded_deck(deck: dict, output_path: str) -> str:
     title, footer?, confidential?, number?, date?, disclaimer?, slides[]}.
     Proposals default to A4 portrait (.html/.pdf only), with the creation date
     and a scope disclaimer in every footer. kind is "standard",
-    "curation" (the only kind that may name films, via "work" slides) or
+    "curation" (the only kind that may name films, via "work" slides),
+    "cobranded" (a pitch in a partner's branding: needs "partner": {name, logo,
+    colors: {primary, accent}}, exports .html/.pdf only; read
+    brand-kit/guides/cobranded-decks.md first) or
     "proposal" (with "mode": pitch | offer | tiered | quote). Slide types:
     cover, statement, section, agenda, content, terms, columns, stats, split,
     timeline, quote, people, gallery, media, table, price, work, acceptance,

@@ -65,7 +65,8 @@ sheet** rendered by `brand-kit/scripts/build-deck.py` (the deck skill's proposal
 the document scripts. It follows `brand-kit/guides/proposal-playbook.md` (four modes: quote /
 offer / tiered / pitch). Trigger phrases: "write a proposal", "proposal for", "make an offer",
 "send them an offer", "quote", "quotation", "pricing document", "proposal deck", "προσφορά". A
-**pitch deck** with photographs and a story is a standard deck: that routes to `brand-decks`.
+**pitch deck** with photographs and a story is a standard deck, or a co-branded deck when it goes to
+one named organisation in their logo and colours: both route to `brand-decks`.
 
 **For avatars, video thumbnails, or social carousels**, route to `brand-templates`, which opens
 the relevant self-contained editor in `brand-kit/templates/`. A finished feed carousel or story

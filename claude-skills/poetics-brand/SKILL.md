@@ -1,19 +1,17 @@
 ---
 name: poetics-brand
 description: >
-  Use this skill for anything related to Poetics's brand: answering brand questions (colors,
-  fonts, logo rules, voice/tone), reviewing an asset for brand compliance, or generating a
-  branded document, PDF, slide deck, or social media asset (Instagram/LinkedIn carousel, video
-  thumbnail). Trigger on: "Poetics brand", "brand colors", "what font does Poetics use", "logo
-  rules", "is this on-brand", "brand review", "brand guidelines", "write this on-brand", "make
-  this sound like Poetics", "write a doc/document/report/brief/one-pager for Poetics", "create a
-  pdf", "make a Poetics deck/presentation/slides/pitch deck", "curation deck", "program for a
-  venue", "quote sheet", "write a proposal", "proposal for", "make an offer", "quote",
-  "quotation", "προσφορά", "social carousel", "LinkedIn/
-  Instagram carousel", "video thumbnail", "what is Poetics", "about Poetics", "Poetics company
-  overview". This skill takes priority over generic docx/pdf/pptx generation for any Poetics-
-  related request — never hand-build a Poetics document/deck without using the bundled renderer
-  scripts below, and never invent brand colors, fonts, or facts not present in brand.md.
+  Use this skill for anything related to Poetics's brand: brand questions (colors, fonts, logo
+  rules, voice), reviewing an asset, or generating a branded document, PDF, slide deck, proposal
+  or social asset. Trigger on: "Poetics brand", "brand colors", "what font does Poetics use",
+  "is this on-brand", "brand review", "write this on-brand", "make this sound like Poetics",
+  "write a report/brief/one-pager for Poetics", "create a pdf", "make a Poetics deck/
+  presentation/pitch deck", "curation deck", "co-branded deck", "deck for a club", "pitch with
+  their logo", "program for a venue", "quote sheet", "write a proposal", "make an offer",
+  "quotation", "προσφορά", "social carousel", "LinkedIn/Instagram carousel", "video thumbnail",
+  "what is Poetics", "Poetics company overview". Takes priority over generic docx/pdf/pptx
+  generation for any Poetics request: always use the bundled renderer scripts, and never invent
+  brand colors, fonts or facts not present in brand.md.
 ---
 
 # Poetics brand skill
@@ -47,7 +45,7 @@ scripts/
   photo-library.py                      Poetics' photo library (local machines only, see Decks)
   _brand_assets.py                      supporting file — don't edit or call directly
 templates/
-  decks/                                standard, curation, proposal, quote, catalog (deck JSON)
+  decks/                                standard, curation, cobranded, proposal, quote, catalog (deck JSON)
   social-carousel/editor.html           the social studio: self-contained, open in a browser
   video-thumb/editor.html               self-contained HTML editor — open in a browser
 schemas/
@@ -56,6 +54,7 @@ guides/
   writing-on-brand-copy.md              voice/tone checklist and before/after copy examples
   deck-copy.md                          how decks are written: the website's voice
   anti-slop.md                          the deck rules, and what never to do
+  cobranded-decks.md                    pitches in a partner's logo and colours
   proposal-playbook.md                  proposal modes and pricing rules
 ```
 
@@ -115,7 +114,9 @@ Read `design-system.md`, `guides/deck-copy.md` and `guides/anti-slop.md` first.
 
 **1. Question tree, every time.** Skip any question the request already answers.
 - What is the deck for? Introduce Poetics → **standard** (16:9). Show the titles we chose for one
-  venue → **curation** (16:9, the only deck that names films). Put a price or terms in front of a
+  venue → **curation** (16:9, the only deck that names films). Pitch a project to one
+  named organisation in its own logo and colours → **co-branded** (16:9, `cobranded.json`, HTML and
+  PDF only; read `guides/cobranded-decks.md` first and set the `partner` block). Put a price or terms in front of a
   client as slides or a quote sheet → **proposal** (practical A4), then: just the price (quote,
   one page) · scope agreed (offer, quote page + terms and signatures) · budget unknown (tiered).
 - Photographs: the Poetics photo library isn't reachable here, so ask the user to upload theirs.

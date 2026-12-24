@@ -10,7 +10,8 @@ description: >
   docx/pdf skills for these. Trigger on: "write a proposal", "proposal for", "make an offer", "send
   them an offer", "quote", "quotation", "pricing document", "how much for", "προσφορά". Do NOT
   trigger for general reports or briefs with no commercial ask (those go to brand-documents), or
-  for a pitch that needs photographs and a story (that is a standard deck: brand-decks).
+  for a pitch that needs photographs and a story (that is a standard or co-branded deck:
+  brand-decks).
 ---
 
 # Brand proposals
@@ -35,7 +36,7 @@ scope, capacity, price; the date and scope disclaimer in every footer) and the f
 
 1. **Mode** (ask once if unclear): just the price → **quote** (1 page) · scope agreed →
    **offer** (quote sheet + terms and signatures) · size unknown → **tiered** · first contact →
-   **pitch** (practical; a pitch that needs photos and a story is a standard deck instead).
+   **pitch** (practical; a pitch that needs photos and a story is a standard or co-branded deck instead).
 2. **Facts**, one question at a time, skipping what's given (playbook, last section): client and
    addressee, event or venue and dates, scope, **the price** (never guessed), terms, number,
    Greek or English.

@@ -33,7 +33,7 @@ cp -R ../brand-kit/scripts poetics-brand/scripts
 cp -R ../brand-kit/templates poetics-brand/templates
 cp -R ../brand-kit/schemas poetics-brand/schemas
 mkdir poetics-brand/guides
-cp ../brand-kit/guides/{writing-on-brand-copy,proposal-playbook,deck-copy,anti-slop}.md poetics-brand/guides/
+cp ../brand-kit/guides/{writing-on-brand-copy,proposal-playbook,deck-copy,cobranded-decks,anti-slop}.md poetics-brand/guides/
 cp ../brand-kit/brand.md ../brand-kit/design-system.md poetics-brand/
 find poetics-brand -name __pycache__ -prune -exec rm -rf {} +
 rm -f poetics-brand.zip && zip -rq poetics-brand.zip poetics-brand -x "*.DS_Store" "*__pycache__*"

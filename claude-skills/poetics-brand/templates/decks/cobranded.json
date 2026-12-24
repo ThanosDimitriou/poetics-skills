@@ -1,0 +1,260 @@
+{
+  "kind": "cobranded",
+  "draft": true,
+  "lang": "el",
+  "density": "reading",
+  "title": "Poetics: πρόταση προς [PARTNER]",
+  "partner": {
+    "name": "[PARTNER]",
+    "colors": {
+      "primary": "#1F3A5F",
+      "accent": "#F2C14E"
+    }
+  },
+  "slides": [
+    {
+      "template": "O1",
+      "overline": "Πρόταση προς [PARTNER]",
+      "title": "Ταινία VR180 για [PARTNER]"
+    },
+    {
+      "template": "E3",
+      "ground": "brand",
+      "title": "Παραγωγή ταινίας VR180 με πρώτες προβολές για [FIRST AUDIENCE]",
+      "columns": [
+        {
+          "title": "Η ταινία",
+          "text": "Ταινία 180° για προβολή σε headset, με γυρίσματα [LOCATIONS]."
+        },
+        {
+          "title": "Οι προβολές",
+          "text": "[WHERE AND WHEN THE FIRST AUDIENCE SEES IT]"
+        },
+        {
+          "title": "Το επόμενο βήμα",
+          "text": "Μια συνάντηση 45 λεπτών."
+        }
+      ]
+    },
+    {
+      "template": "S1",
+      "title": "Προτεινόμενο θέμα: [SUBJECT]",
+      "items": [
+        {
+          "title": "[WHO SPEAKS]"
+        },
+        {
+          "title": "[WHERE WE FILM]"
+        },
+        {
+          "title": "[ARCHIVE OR EARLIER WORK]"
+        }
+      ],
+      "image": "",
+      "caption": "[WHAT IT SHOWS, YEAR, CREDIT]"
+    },
+    {
+      "template": "S1",
+      "side": "left",
+      "title": "[CLOSEST COMPARABLE PRODUCTION]",
+      "lead": "[WHO MADE IT, LENGTH, HOW IT WAS FILMED, WHERE IT IS SHOWN]",
+      "image": "",
+      "caption": "[CREDIT]. Ενδεικτική παραγωγή τρίτων."
+    },
+    {
+      "template": "E2",
+      "title": "Αντίστοιχες παραγωγές",
+      "rows": [
+        {
+          "term": "[PRODUCTION]",
+          "text": "[ONE FACT AND ITS SOURCE]"
+        },
+        {
+          "term": "[PRODUCTION]",
+          "text": "[ONE FACT AND ITS SOURCE]"
+        }
+      ]
+    },
+    {
+      "template": "E2",
+      "title": "Θεματικές προτάσεις",
+      "rows": [
+        {
+          "term": "[THEME]",
+          "text": "[WHAT THE VIEWER SEES]"
+        },
+        {
+          "term": "[THEME]",
+          "text": "[WHAT THE VIEWER SEES]"
+        },
+        {
+          "term": "[THEME]",
+          "text": "[WHAT THE VIEWER SEES]"
+        },
+        {
+          "term": "[THEME]",
+          "text": "[WHAT THE VIEWER SEES]"
+        }
+      ],
+      "note": "[RIGHTS OR ACCESS THAT NEED THE PARTNER]"
+    },
+    {
+      "template": "S1",
+      "side": "left",
+      "ground": "brand",
+      "title": "Θέσεις κάμερας",
+      "items": [
+        {
+          "title": "1. Φυσούνα",
+          "text": "Πριν από την είσοδο των ομάδων."
+        },
+        {
+          "title": "2. Πάγκος",
+          "text": "Κατά την προθέρμανση."
+        },
+        {
+          "title": "3. Πλάγια γραμμή",
+          "text": "Κατά την προπόνηση."
+        },
+        {
+          "title": "4. Γωνία του γηπέδου",
+          "text": "Κατά την προπόνηση."
+        }
+      ],
+      "diagram": {
+        "court": "football",
+        "points": [
+          "tunnel",
+          "bench",
+          "sideline",
+          "corner"
+        ]
+      },
+      "caption": "Ενδεικτικές θέσεις. Η τελική επιλογή θα γίνει μαζί με την ομάδα."
+    },
+    {
+      "template": "E4",
+      "image_ratio": "wide",
+      "title": "Δύο μοντέλα παραγωγής",
+      "columns": [
+        {
+          "title": "Με εξοπλισμό της Poetics",
+          "text": "Για πορτρέτα, ιστορικά θέματα και γυρίσματα με μικρό συνεργείο. [CAMERA AND SOUND]",
+          "image": "photo:[OUR CAMERA KIT]"
+        },
+        {
+          "title": "Με ευρωπαϊκή εταιρεία παραγωγής",
+          "text": "Κάμερες υψηλότερης ανάλυσης σε πολλές θέσεις. Η Poetics αναλαμβάνει τον συντονισμό και τις προβολές.",
+          "image": "photo:[PARTNER CAMERA]"
+        }
+      ]
+    },
+    {
+      "template": "S1",
+      "title": "Προβολές στους χώρους φιλοξενίας",
+      "items": [
+        {
+          "title": "Πριν από τον αγώνα",
+          "text": "Κατά την προσέλευση των καλεσμένων."
+        },
+        {
+          "title": "Στο ημίχρονο",
+          "text": "Σύντομες προβολές, εφόσον το επιτρέπει ο χρόνος."
+        },
+        {
+          "title": "Μετά τον αγώνα",
+          "text": "Για τους χορηγούς και τους καλεσμένους τους."
+        }
+      ],
+      "image": "photo:events-multi-station-venue-03",
+      "caption": "Προβολή της Poetics σε εκδήλωση"
+    },
+    {
+      "template": "E2",
+      "title": "Χορηγοί και χρηματοδότηση",
+      "rows": [
+        {
+          "term": "Οφέλη για τον χορηγό",
+          "text": "Αναφορά στους τίτλους έναρξης και ειδικές προβολές για τους καλεσμένους του."
+        },
+        {
+          "term": "Ανάθεση",
+          "text": "[PARTNER] χρηματοδοτεί την παραγωγή και τις προβολές."
+        },
+        {
+          "term": "Χορηγία",
+          "text": "Το κόστος καλύπτεται από χορηγό."
+        },
+        {
+          "term": "Συμπαραγωγή",
+          "text": "Επιμερισμός κόστους, δικαιωμάτων και εσόδων."
+        }
+      ]
+    },
+    {
+      "template": "E2",
+      "title": "Αξιολόγηση και επέκταση",
+      "rows": [
+        {
+          "term": "Δείκτες αξιολόγησης",
+          "text": "Αριθμός θεατών, ποσοστό ολοκλήρωσης, βαθμολογία και σχόλια."
+        },
+        {
+          "term": "[NEXT AUDIENCE]",
+          "text": "[WHERE AND HOW]"
+        },
+        {
+          "term": "Προβολή στο σπίτι",
+          "text": "Διάθεση της ταινίας σε κατόχους headset, στην Ελλάδα και στο εξωτερικό."
+        }
+      ]
+    },
+    {
+      "template": "S1",
+      "side": "left",
+      "title": "Ποιοι είμαστε",
+      "items": [
+        {
+          "title": "[SCREENINGS TO DATE]",
+          "text": "Σε εκδηλώσεις, φεστιβάλ και πολιτιστικούς χώρους."
+        },
+        {
+          "title": "[REVIEWS TO DATE]",
+          "text": "Από επισκέπτες, στην Google."
+        },
+        {
+          "title": "Ολοκληρωμένη διοργάνωση",
+          "text": "Άδειες προβολής, εγκατάσταση, χειριστές και καθαρισμός εξοπλισμού."
+        }
+      ],
+      "image": "photo:tedxauth-viewers-logo-07",
+      "caption": "Εγκατάσταση της Poetics"
+    },
+    {
+      "template": "T1",
+      "title": "Επόμενα βήματα",
+      "steps": [
+        {
+          "title": "Συνάντηση",
+          "text": "45 λεπτά στα γραφεία σας."
+        },
+        {
+          "title": "Σχεδιασμός",
+          "text": "Θέμα, πρόσβαση, χρηματοδότηση και γραπτή προσφορά."
+        },
+        {
+          "title": "Γύρισμα",
+          "text": "Σε ημέρες και θέσεις που θα συμφωνηθούν."
+        },
+        {
+          "title": "Πρώτη προβολή",
+          "text": "Για [FIRST AUDIENCE]."
+        }
+      ]
+    },
+    {
+      "template": "C1",
+      "title": "Επικοινωνήστε μαζί μας για να ορίσουμε συνάντηση"
+    }
+  ]
+}

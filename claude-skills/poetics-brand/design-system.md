@@ -41,6 +41,10 @@ deck content.
 | `lens`       | `#16249C` | `#8F9CFF` | The closing slide's email link. Nothing else                       |
 | `lens-deep`  | `#0E1769` | `#BCC4FF` | Hover on those, in the HTML deck                                    |
 
+**Co-branded decks** replace these values with a palette derived from the partner's colour, same
+roles, same contrast (`guides/cobranded-decks.md`). It is the only case where another brand's colour
+enters a deck.
+
 No gradients, no tints of the accent, no glows, no colour that only works in one theme.
 
 **Decks are a step deeper than the website (2026-10-31, at the owner's request):** the website's

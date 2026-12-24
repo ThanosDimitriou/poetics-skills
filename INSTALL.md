@@ -26,6 +26,8 @@ appear in a claude.ai conversation, and Path E does nothing in Claude Code.
   never guesses one.
 - **"Curated program for [venue]"**: a curation deck of the titles you choose, with facts and
   links checked against official sources.
+- **"Co-branded deck for [club or brand]"**: a pitch to one partner in their logo and colours,
+  in Greek or English.
 - **"Write a one-pager / report / brief"**, **"social carousel"**, **"Instagram story"**,
   **"is this on-brand?"**, **"what are our colors?"**. A feed carousel or story comes out as PNG
   slides in one of three styles (type, photo, framed).
@@ -155,7 +157,7 @@ Other MCP tools (JetBrains AI Assistant, etc.): see the manual config in
 Clone the repo. Everything is in `brand-kit/`, and the scripts run from any terminal.
 
 **Decks and proposals:** copy a starter from `brand-kit/templates/decks/` (`standard.json`,
-`curation.json`, `quote.json`, `proposal.json`), edit it (every field is described at the top of
+`curation.json`, `cobranded.json`, `quote.json`, `proposal.json`), edit it (every field is described at the top of
 `brand-kit/scripts/build-deck.py`), then:
 
 ```bash

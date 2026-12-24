@@ -46,6 +46,7 @@ Installing it is a separate page: [INSTALL.md](INSTALL.md).
 |---|---|---|---|
 | A deck to introduce Poetics | "Make a deck about Poetics for a festival director, presented live" | 16:9 HTML deck, PDF, overview image (PPTX on request) | brand-decks |
 | A program of titles for one venue | "Curation deck for [venue], [occasion], 20 minutes a visitor. Titles: [list]" | Curation deck with facts checked against official sources | brand-decks |
+| A pitch in a partner's own branding | "Co-branded deck for [club or brand]: [the project]. In Greek" | 16:9 HTML deck and PDF with their logo and colours, Poetics layout | brand-decks |
 | A price in front of a client | "Quote for [client], [event], [dates], 4 pods, €[price] excl. VAT, in Greek" | A4 quote sheet (PDF) | brand-proposals |
 | A report, brief or one-pager | "One-pager for programmers on how a pop-up cinema works. PDF" | A4 PDF, or a Word file if it must be edited | brand-documents |
 | An Instagram, LinkedIn or TikTok post or story | "Instagram carousel for agencies and venues, 6 slides, then a story version" | PNG slides at 4:5 or 9:16, plus a caption | brand-templates |
@@ -361,7 +362,7 @@ open stay open until someone with the answer settles them; don't let Claude pick
 ### Releasing a change
 
 1. Commit the change. Bump the version in `plugins/brand/.claude-plugin/plugin.json` and
-   `marketplace.json` (the plugin is at 0.5.1).
+   `marketplace.json` (the plugin is at 0.8.0).
 2. Colleagues on Claude Code update: `claude plugin marketplace update poetics`, then
    `claude plugin install brand@poetics`, then a new session.
 3. Colleagues using a cloned repo: `git pull`.

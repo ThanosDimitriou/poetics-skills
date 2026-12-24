@@ -28,7 +28,7 @@ translated to slides). This script applies them; content decisions are the calle
 deck.json
 ---------
 {
-  "kind": "standard",          // standard | curation | proposal
+  "kind": "standard",          // standard | curation | proposal | cobranded
   "mode": "offer",             // proposal only: pitch | offer | tiered | quote
   "title": "Deck title",       // HTML <title>, PPTX metadata
   "client": "Benaki Museum",   // optional, used by templates in the copy
@@ -45,6 +45,20 @@ deck.json
   "draft": false,              // true shows [PLACEHOLDERS] highlighted instead of dropping them
   "slides": [ ... ]
 }
+
+Co-branded decks ("kind": "cobranded", guides/cobranded-decks.md) also take:
+  "partner": {
+    "name": "Partner name",
+    "logo": "logo.png",              // for the light pages (png, svg or jpg)
+    "logo_on_brand": "logo-w.png",   // optional: for pages in the partner's colour
+    "logo_tile": false,              // true puts the logo on a white tile on those pages
+    "colors": {"primary": "#0D371E", "accent": "#C6D545"},
+    "stripes": ["#DC0D15", "#FFFFFF"], // optional: vertical bands on the cover's right edge
+    "light": {...}, "brand": {...}   // optional: override single derived tokens
+  }
+Every page then carries partner logo | line | POETICS. The cover photo runs full-bleed under a
+tint of the partner's colour. "ground": "brand" puts a page on the partner's colour (cover and
+closing are there by default). Export is .html and .pdf only.
 
 Every slide takes: "type", "notes" (speaker notes; HTML N key and PPTX notes),
 "density" (override the deck's density for one slide),
@@ -74,17 +88,20 @@ them after every render so the user can be asked whether to keep them.
 
 Slide types
 -----------
-  cover      title, lead (alias subtitle), overline, image, focal
+  cover      title, lead (alias subtitle), overline, image, focal, image_credit (cobranded)
   statement  text, overline, credit, facts: ["Plug-and-play setups", ...]
   section    title, overline
   agenda     title, items: ["...", ...]                          (numbered rows)
   content    title, lead, bullets: ["...", ...]                  (ruled rows)
   terms      title, lead, rows: [{term, text}]                   (label beside text)
   columns    title, lead, columns: [{overline, title, text, image, focal}]
-             (alias "cards" with cards: [{title, body}])
+             (alias "cards" with cards: [{title, body}]); image_ratio: "wide" for a
+             flatter photo when the columns carry more text
   stats      title, overline, stats: [{value, label, sublabel}], note
   split      title, lead, items: [{title, text, note}], image, focal, ratio,
              side: right|left, bleed: true, caption
+             or, instead of image, diagram: {court: football|basketball, points: ["tunnel",
+             "bench", "sideline", "corner"|"basket", or [x, y] in a 900 x 600 field]}
   timeline   title, steps: [{title, text, when, now: true}]
   quote      quote, name, role (alias attribution), image, focal
   people     title, people: [{name, role, context, image, focal}], shape: lens|pill
@@ -377,6 +394,237 @@ def aperture(src, where, *, cls="", focal="center", style=""):
     return f'<div class="ap {cls}" style="{style}">{inner}</div>'
 
 
+# -- Co-branding ("kind": "cobranded", guides/cobranded-decks.md) ---------------------
+
+PARTNER = None      # resolved partner block, or None for Poetics-only decks
+HEX_RE = re.compile(r"#[0-9A-Fa-f]{6}")
+
+
+def _rgb(h):
+    return [int(h[k:k + 2], 16) for k in (1, 3, 5)]
+
+
+def mix(a, b, t):
+    """a moved t of the way towards b."""
+    return "#" + "".join(f"{round(x + (y - x) * t):02X}" for x, y in zip(_rgb(a), _rgb(b)))
+
+
+def contrast(a, b):
+    def lum(h):
+        c = [v / 255 for v in _rgb(h)]
+        c = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
+        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+    la, lb = sorted((lum(a), lum(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def toward(color, target, against, ratio):
+    """Move color towards target only as far as the contrast ratio needs."""
+    for k in range(21):
+        c = mix(color, target, k / 20)
+        if contrast(c, against) >= ratio:
+            return c
+    return target
+
+
+def partner_palettes(colors, where="partner"):
+    """The light pages and the pages in the partner's colour, from one or two hex values.
+    Every text colour is held to WCAG AA on its ground."""
+    primary = str(colors.get("primary", ""))
+    if not HEX_RE.fullmatch(primary):
+        warn(where, 'colors.primary must be a hex colour like "#C90C14": using Poetics ink')
+        primary = "#121614"
+    ground = toward(primary, "#000000", "#FFFFFF", 4.5)
+    if ground != primary.upper():
+        warn(where, f"white text is not readable on {primary}: pages in the partner's colour use {ground}")
+    accent = str(colors.get("accent") or "#FFFFFF")
+    if not HEX_RE.fullmatch(accent):
+        warn(where, f'colors.accent "{accent}" is not a hex colour: using white')
+        accent = "#FFFFFF"
+    if contrast(accent, ground) < 3:
+        warn(where, f"accent {accent} is not readable on {ground}: using white")
+        accent = "#FFFFFF"
+    paper = mix("#F2F2EE", primary, 0.025)
+    light = {"paper": paper, "paper-deep": mix("#E8E9E4", primary, 0.06),
+             "shade": mix("#CDD0CB", primary, 0.12),
+             "ink": toward(mix(primary, "#121614", 0.6), "#000000", paper, 12),
+             "ink-soft": toward(mix("#5B625C", primary, 0.15), "#000000", paper, 5),
+             "lens": toward(primary, "#000000", paper, 4.5)}
+    light["lens-deep"] = mix(light["lens"], "#000000", 0.35)
+    brand = {"paper": ground, "paper-deep": mix(ground, "#FFFFFF", 0.09),
+             "shade": mix(ground, "#FFFFFF", 0.35), "ink": "#FFFFFF",
+             "ink-soft": toward(mix(ground, "#FFFFFF", 0.75), "#FFFFFF", ground, 4.5),
+             "lens": accent, "lens-deep": accent}
+    return light, brand
+
+
+def load_partner(deck):
+    if deck.get("kind") != "cobranded":
+        return None
+    p = deck.get("partner")
+    if not isinstance(p, dict):
+        warn("deck", 'a cobranded deck needs a "partner" block (name, logo, colors)')
+        p = {}
+    light, brand = partner_palettes(p.get("colors") or {})
+    for pal, key in ((light, "light"), (brand, "brand")):
+        for k, v in (p.get(key) or {}).items():
+            if k in pal and HEX_RE.fullmatch(str(v)):
+                pal[k] = v
+            else:
+                warn("partner", f'"{key}.{k}": "{v}" ignored (unknown token or not a hex colour)')
+        for k in ("ink", "ink-soft"):
+            if contrast(pal[k], pal["paper"]) < 4.5:
+                warn("partner", f"{key}.{k} {pal[k]} is hard to read on {pal['paper']} (contrast under 4.5)")
+    logos = {}
+    for key in ("logo", "logo_on_brand"):
+        if p.get(key):
+            logos[key] = resolve_image(p[key])
+            if not logos[key]:
+                warn("partner", f"{key} not found or outside the allowed folders: {p[key]}")
+    if not logos.get("logo"):
+        warn("partner", "no partner logo: pages carry the Poetics wordmark alone")
+    return {"name": plain(p.get("name", "")), "light": light, "brand": brand,
+            "logo": logos.get("logo", ""), "logo_on_brand": logos.get("logo_on_brand") or logos.get("logo", ""),
+            "tile": bool(p.get("logo_tile")),
+            "stripes": [c for c in (p.get("stripes") or []) if HEX_RE.fullmatch(str(c))]}
+
+
+def on_brand(s):
+    """Is this page on the partner's colour?"""
+    if not PARTNER:
+        return False
+    if s.get("ground"):
+        return s["ground"] == "brand"
+    return s.get("type") in ("cover", "title", "closing")
+
+
+def page_mark(s):
+    """Top left of every page: the wordmark, or partner logo | line | wordmark."""
+    if not PARTNER:
+        return wordmark_svg()
+    brand = on_brand(s)
+    src = PARTNER["logo_on_brand"] if brand else PARTNER["logo"]
+    logo = ""
+    if src:
+        tile = " tile" if brand and PARTNER["tile"] else ""
+        logo = f'<img class="partner-logo{tile}" src="{src}" alt="{e(PARTNER["name"])}"><i></i>'
+    elif DRAFT:
+        logo = '<img class="partner-logo ph" alt=""><i></i>'
+    return f'<div class="lockup">{logo}{wordmark_svg()}</div>'
+
+
+def cover_photo(src, where, focal="center"):
+    """The cover photo at 1920 x 1080 with the partner's tint baked into the pixels. Baked, not a
+    CSS gradient: PDF viewers disagree on transparent gradients and some draw them pink."""
+    uri = resolve_image(src)
+    if not uri:
+        warn(where, f"image not found or outside the allowed folders: {src}")
+        return ""
+    if uri.startswith("data:image/svg"):
+        warn(where, "the cover needs a photograph, not an SVG")
+        return ""
+    import io
+    from PIL import Image, ImageOps
+    im = ImageOps.exif_transpose(Image.open(io.BytesIO(base64.b64decode(uri.split(",", 1)[1]))))
+    im = im.convert("RGB")
+    if im.width < 1600:
+        warn(where, f"cover photo is {im.width}px wide: use 1920px or more")
+    fx, fy = (float(v.rstrip("%")) / 100 for v in FOCAL.get(focal or "center", "50% 50%").split())
+    im = ImageOps.fit(im, (1920, 1080), Image.LANCZOS, centering=(fx, fy))
+    tint = toward(PARTNER["brand"]["paper"], "#000000", "#FFFFFF", 11)
+    # Opacity of the tint: strong at the left (logo, title), lifting to the right; plus the foot.
+    ramp = Image.new("L", (192, 108))
+    ramp.putdata([round(255 * max(0.90 - 0.72 * (x / 191) ** 1.15, 0.30 + 0.45 * max(0, (y - 78) / 29)))
+                  for y in range(108) for x in range(192)])
+    mask = ramp.resize((1920, 1080), Image.BICUBIC)
+    im = im.point(lambda v: int(v * 0.72))   # bright photos would wash the tint out
+    im = Image.composite(Image.new("RGB", im.size, tint), im, mask)
+    stripes = PARTNER["stripes"]
+    if stripes:
+        for k in range(6):
+            im.paste(stripes[k % len(stripes)], (1560 + 60 * k, 0, 1620 + 60 * k, 1080))
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=90)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+# Playing fields for "diagram", in a 900 x 600 space.
+COURTS = {
+    "football": (
+        '<rect x="60" y="70" width="780" height="450"/><path d="M450 70V520"/><circle cx="450" cy="295" r="68"/>'
+        '<rect x="60" y="175" width="120" height="240"/><rect x="60" y="235" width="42" height="120"/>'
+        '<rect x="720" y="175" width="120" height="240"/><rect x="798" y="235" width="42" height="120"/>'
+        '<path d="M180 250a58 58 0 0 1 0 90M720 250a58 58 0 0 0 0 90"/>'
+        '<path d="M405 520v50h90v-50" stroke-dasharray="9 8"/><rect x="250" y="532" width="110" height="26"/>',
+        {"tunnel": (450, 572), "bench": (305, 545), "sideline": (560, 70), "corner": (840, 130)}),
+    "basketball": (
+        '<rect x="60" y="70" width="780" height="430"/><path d="M450 70V500"/><circle cx="450" cy="285" r="55"/>'
+        '<rect x="60" y="215" width="160" height="140"/><rect x="680" y="215" width="160" height="140"/>'
+        '<path d="M220 230a55 55 0 0 1 0 110M680 230a55 55 0 0 0 0 110"/>'
+        '<path d="M60 95H145A208 208 0 0 1 145 475H60M840 95H755A208 208 0 0 0 755 475H840"/>'
+        '<circle cx="102" cy="285" r="11"/><circle cx="798" cy="285" r="11"/>'
+        '<path d="M405 500v60h90v-60" stroke-dasharray="9 8"/><rect x="230" y="515" width="130" height="26"/>',
+        {"tunnel": (450, 562), "bench": (295, 528), "sideline": (560, 70), "basket": (815, 250)}),
+}
+
+
+def diagram(s, where):
+    """Numbered camera positions on a football pitch or basketball court."""
+    d = s["diagram"]
+    if d.get("court") not in COURTS:
+        warn(where, f'diagram court "{d.get("court")}" unknown: use {" or ".join(COURTS)}')
+        return aperture("", where)
+    lines, named = COURTS[d["court"]]
+    pal = PARTNER["brand" if on_brand(s) else "light"] if PARTNER else THEMES["light"]
+    out = ""
+    pts = d.get("points") or list(named)
+    if s.get("items") and len(pts) != len(s["items"]):
+        warn(where, f'{len(pts)} points on the diagram but {len(s["items"])} items beside it')
+    for k, p in enumerate(pts):
+        if isinstance(p, str):
+            if p not in named:
+                warn(where, f'diagram point "{p}" unknown: use {", ".join(named)} or [x, y]')
+                continue
+            p = named[p]
+        x, y = float(p[0]), float(p[1])
+        out += (f'<circle cx="{x}" cy="{y}" r="27" fill="{pal["lens"]}"/><text x="{x}" y="{y + 10}" '
+                f'fill="{pal["paper"]}">{k + 1}</text>')
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 40 840 580" width="1680" height="1160">'
+           f'<g fill="none" stroke="{pal["ink-soft"]}" stroke-width="3">{lines}</g>'
+           f'<g font-family="Inter Tight, Helvetica, Arial, sans-serif" font-weight="500" font-size="29" '
+           f'text-anchor="middle">{out}</g></svg>')
+    uri = "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
+    return f'<div class="ap diagram"><img src="{uri}" alt=""></div>'
+
+
+COBRAND_CSS = """
+.deck[data-theme] { __PLIGHT__; color-scheme: light; }
+.slide.brand { __PBRAND__; background: var(--paper); }
+.slide.brand .ap { background: var(--paper-deep); }
+.lockup { position: absolute; z-index: 1; left: 120px; top: 47px; height: 80px; display: flex; align-items: center; gap: 26px; color: var(--ink); }
+.lockup i { width: 2px; height: 48px; background: currentColor; opacity: .45; }
+.lockup .wordmark { position: static; height: 30px; }
+.partner-logo { height: 80px; width: auto; max-width: 260px; object-fit: contain; }
+.partner-logo.tile { background: #FFFFFF; border-radius: 14px; padding: 8px 10px; }
+.partner-logo.ph { width: 80px; outline: 1px dashed var(--shade); background: var(--paper-deep); }
+.cover .lockup { top: 90px; height: 170px; gap: 36px; }
+.cover .partner-logo { height: 170px; max-width: 480px; }
+.cover .partner-logo.ph { width: 170px; }
+.cover .lockup i { height: 96px; opacity: .6; }
+.cover .lockup .wordmark { height: 40px; }
+.slide.cover.full { --ink-soft: #FFFFFF; }
+.cover .cover-full { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.cover .overline { font-size: 32px; }
+.cover .body { position: relative; }
+.cover .h { max-width: 1290px; }
+.cover .lead { max-width: 40ch; }
+.closing .band .h { max-width: 28ch; }
+.small-print { max-width: 1260px; }
+.brand .split .ruled > * { padding: 20px 0; }
+.brand .split .row-text { margin-top: 2px; }
+"""
+
+
 # -- CSS ------------------------------------------------------------------------------
 
 def theme_vars(name):
@@ -455,6 +703,12 @@ mark.ph { background: var(--paper-deep); color: var(--ink-soft); outline: 1px da
 .cover.with-image .body { flex: 0 0 980px; }
 .cover.with-image .cover-media { flex: 1; }   /* starts with the content (192px), never under the wordmark */
 .cover .lead { color: var(--ink-soft); }
+
+/* Diagram, wide column photos */
+.slide.slide .ap.diagram { background: none; border-radius: 0; }
+.ap.diagram img { object-fit: contain; }
+.wide-photos .col .ap { aspect-ratio: 1644 / 700; }
+.wide-photos .content { margin-top: 48px; }
 
 /* Statement, section */
 .statement .facts { display: flex; flex-wrap: wrap; gap: 12px 48px; margin-top: 48px; }
@@ -809,6 +1063,22 @@ def words(text):
     return len(re.findall(r"\S+", PH_RE.sub("x", plain(text))))
 
 
+# Greek that reads as translated English (guides/cobranded-decks.md, "Greek").
+GREEK_CALQUES = {
+    "τι ζητάμε": "Το επόμενο βήμα", "τι μετράμε": "Δείκτες αξιολόγησης",
+    "ο χορηγός παίρνει": "Οφέλη για τον χορηγό", "ο πελάτης παίρνει": "Τι περιλαμβάνεται",
+    "δύο τρόποι": "Δύο μοντέλα", "πλήρης λειτουργία": "Ολοκληρωμένη διοργάνωση",
+    "πρόταση για την παε": "Πρόταση προς την ΠΑΕ", "πρόταση για την καε": "Πρόταση προς την ΚΑΕ",
+}
+
+
+def lint_greek(where, text):
+    low = plain(text).lower()
+    for bad, good in GREEK_CALQUES.items():
+        if bad in low:
+            warn(where, f'"{bad}" reads as translated English: try "{good}"')
+
+
 def lint_heading_style(where, s):
     """Website style: a heading is a plain sentence ending in a full stop, never a question."""
     if s.get("type") in ("work",):
@@ -825,11 +1095,14 @@ def lint_heading_style(where, s):
 
 
 def lint_rules(where, s, deck, density):
-    lint_heading_style(where, s)
+    if deck.get("kind") != "cobranded":   # co-branded headings are labels, no full stop
+        lint_heading_style(where, s)
     for text in walk_strings({k: v for k, v in s.items() if k != "notes"}):
         for m in EMAIL_RE.findall(text):
             if m.lower() != HOUSE_EMAIL:
                 warn(where, f"email {m}: decks use {HOUSE_EMAIL} only")
+        if deck.get("lang") == "el":
+            lint_greek(where, text)
         m = TAGLINE_RE.search(text)
         if m:
             warn(where, f'sounds like AI copy ("{m.group(0)}"): say it plainly, the way the website does')
@@ -909,9 +1182,13 @@ def s_cover(s, w):
     title = field(s, "title", w)
     lint_heading(w, title)
     img = s.get("image")
-    size = step_down(title, ["xl", "l"], [40 if not img else 18, 999]) if title else "xl"
+    size = step_down(title, ["xl", "l"], [40 if not img or PARTNER else 18, 999]) if title else "xl"
     body = (f'<div class="body">{overline(s, w)}<h1 class="h h-{size}">{e(title)}</h1>'
             f'{lead(s, w)}</div>')
+    if PARTNER:
+        photo = cover_photo(img, w, s.get("focal")) if img else ""
+        full = f'<img class="cover-full" src="{photo}" alt="">' if photo else ""
+        return "cover" + (" full" if full else ""), full + body
     if img:
         media = aperture(img, w, cls="bleed-right cover-media", focal=s.get("focal"))
         return "cover with-image", body + media
@@ -1011,7 +1288,8 @@ def s_columns(s, w):
         out.append(f'<div class="col{" has-image" if img else ""}">{media}{ov}'
                    f'<div class="t-title">{e(c.get("title", ""))}</div>'
                    + (f'<p class="row-text">{e(text)}</p>' if text else "") + "</div>")
-    return "columns-slide", (f'{overline(s, w)}{heading(s, w)}{lead(s, w)}'
+    wide = " wide-photos" if s.get("image_ratio") == "wide" else ""
+    return f"columns-slide{wide}", (f'{overline(s, w)}{heading(s, w)}{lead(s, w)}'
                              f'<div class="content"><div class="grid" style="grid-template-columns:'
                              f'repeat({n}, minmax(0, 1fr))">{"".join(out)}</div></div>')
 
@@ -1047,7 +1325,11 @@ def s_split(s, w):
     ratio = s.get("ratio")
     style = f"flex:none; aspect-ratio:{ratio.replace(':', ' / ')}" if ratio else ""
     cap = field(s, "caption", w)
-    media = (f'<div class="media">{aperture(s.get("image"), w, cls=bleed.strip(), focal=s.get("focal"), style=style)}'
+    if PARTNER and s.get("image") and not str(s["image"]).startswith("photo:") and not s.get("caption"):
+        warn(w, "photo without a caption: say what it shows and whose it is")
+    frame = (diagram(s, w) if s.get("diagram") else
+             aperture(s.get("image"), w, cls=bleed.strip(), focal=s.get("focal"), style=style))
+    media = (f'<div class="media">{frame}'
              + (f'<p class="t-cap">{e(cap)}</p>' if cap else "") + "</div>")
     text = (f'<div class="text">{overline(s, w)}{heading(s, w)}{lead(s, w)}'
             + (f'<div class="content"><ul class="ruled">{rows}</ul></div>' if rows else "") + "</div>")
@@ -1328,6 +1610,10 @@ def render_slide(s, k, total, deck):
         cls += " deep"
     elif ground == "paper":
         cls = cls.replace(" deep", "")
+    elif ground == "brand" and not PARTNER:
+        warn(w, '"ground": "brand" only works in a cobranded deck')
+    if on_brand(s):
+        cls = cls.replace(" deep", "") + " brand"
 
     note = field(s, "note", w)
     small = f'<p class="small-print">{e(note)}</p>' if note else ""
@@ -1337,6 +1623,8 @@ def render_slide(s, k, total, deck):
     proposal = deck.get("kind") == "proposal"
     if proposal or deck.get("footer_date"):
         left = f"{left} · {L('created')} {created_date(deck)}"
+    if PARTNER and stype in ("cover", "title") and s.get("image_credit"):
+        left = f'{left} · {plain(s["image_credit"])}'
     right = [f'Nº {deck["number"]}'] if deck.get("number") else []
     if stype not in ("cover", "title", "closing") and total > 1:
         right.append(f"{k} {L('of')} {total}")
@@ -1351,7 +1639,7 @@ def render_slide(s, k, total, deck):
         paras = notes if isinstance(notes, list) else [notes]
         notes_html = '<aside class="notes">' + "".join(f"<p>{e(p)}</p>" for p in paras) + "</aside>"
     safe = 180 if disclaimer else 132
-    return (f'<section class="slide {cls}" data-type="{e(stype)}" data-safe="{safe}">{wordmark_svg()}'
+    return (f'<section class="slide {cls}" data-type="{e(stype)}" data-safe="{safe}">{page_mark(s)}'
             f'{body}{small}{foot}{notes_html}</section>')
 
 
@@ -1385,11 +1673,15 @@ def deck_format(deck):
 
 
 def build_html(deck: dict) -> str:
-    global DRAFT, FORMAT, LANG
+    global DRAFT, FORMAT, LANG, PARTNER
     DRAFT = bool(deck.get("draft"))
     FORMAT = deck_format(deck)
     LANG = deck.get("lang", "en") if deck.get("lang") in LABELS else "en"
+    PARTNER = load_partner(deck)
     theme = deck.get("theme", "light")
+    if PARTNER and theme != "light":
+        warn("deck", "cobranded decks have one theme (the partner's colours): theme ignored")
+        theme = "light"
     if theme not in THEMES:
         warn("deck", f'unknown theme "{theme}", using light')
         theme = "light"
@@ -1399,6 +1691,9 @@ def build_html(deck: dict) -> str:
     total = len(slides)
     parts = [render_slide(s, k + 1, total, deck) for k, s in enumerate(slides)]
     css = CSS.replace("__LIGHT__", theme_vars("light")).replace("__DARK__", theme_vars("dark"))
+    if PARTNER:
+        pvars = {k: "; ".join(f"--{t}: {v}" for t, v in PARTNER[k].items()) for k in ("light", "brand")}
+        css += COBRAND_CSS.replace("__PLIGHT__", pvars["light"]).replace("__PBRAND__", pvars["brand"])
     reading = " reading" if (deck.get("density") or ("reading" if FORMAT == "a4" else "")) == "reading" else ""
     reading += " a4" if FORMAT == "a4" else ""
     page_rule = ("@page { size: 210mm 297mm; margin: 0; }" if FORMAT == "a4"
@@ -1905,6 +2200,8 @@ def main():
     _ALLOWED_EXTRA.append(deck_path.resolve().parent)
 
     ext = out_path.suffix.lower()
+    if ext == ".pptx" and deck.get("kind") == "cobranded":
+        sys.exit("error: cobranded decks export as .html or .pdf, not .pptx")
     if ext not in (".html", ".pdf", ".pptx"):
         sys.exit(f"error: unsupported output extension '{ext}' (use .html, .pdf, or .pptx)")
 

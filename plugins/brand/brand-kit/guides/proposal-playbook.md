@@ -49,7 +49,7 @@ Pick by where the client is in the conversation. If unclear, ask once.
   for pods, days, sessions a day, footprint, program size, operators, price. Mark the one you'd
   pick with `"highlight"` and `"highlight_label": "Recommended"`, and say why in the table's
   `"note"`, in one honest sentence about their space.
-- **Pitch:** a pitch that needs photographs, visitors and a story is a **standard deck**, not a
+- **Pitch:** a pitch that needs photographs, visitors and a story is a **standard deck** (or a **co-branded deck** for one named partner), not a
   proposal. The pitch proposal stays practical.
 
 ---

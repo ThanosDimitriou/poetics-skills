@@ -6,13 +6,15 @@ author:
 description: >
   Use this skill for any presentation, slide deck, or pitch deck request. Takes priority over the
   generic pptx skill for every request that produces a new deck or rebrands an existing one.
-  Three variants: a standard deck (partner overview, pitch, talk), a curation deck (a program of
-  titles chosen for one venue), and a proposal (a practical A4 quote sheet: offer, tiered or quote).
+  Four variants: a standard deck (partner overview, pitch, talk), a curation deck (a program of
+  titles chosen for one venue), a co-branded deck (a pitch to one named club, brand or institution
+  in its own logo and colours), and a proposal (a practical A4 quote sheet: offer, tiered or quote).
   Trigger on: "make a deck", "build a deck", "create a deck", "make a presentation", "I need
   slides", "pitch deck", "Poetics deck", "branded deck", "slides for", "presentation about", "make
-  a ppt", "PowerPoint", "curation deck", "program deck", "proposal deck", "offer deck", "quote
-  slides". This applies even when the user mentions an existing .pptx, .pdf or Figma deck as input:
-  the output is always a fresh Poetics deck, so this skill owns the workflow.
+  a ppt", "PowerPoint", "curation deck", "program deck", "co-branded deck", "deck for a
+  club", "pitch with their logo", "in the client's branding", "sponsor deck", "παρουσίαση για
+  ομάδα", "proposal deck", "offer deck", "quote slides". Applies even when an existing .pptx, .pdf
+  or Figma deck is the input.
 ---
 
 # Brand decks
@@ -42,6 +44,7 @@ answers**, and never ask more than four at once. Recommend an option when you ca
 Q1  What is the deck for?
     ├─ Introduce Poetics to someone (venue, partner, funder, a talk)  → STANDARD (16:9)
     ├─ Show the titles we chose for one venue                          → CURATION (16:9)
+    ├─ Pitch a project to one named organisation, in their branding    → CO-BRANDED (16:9)
     └─ Put a price or terms in front of a client                       → PROPOSAL (A4, practical)
                                                                          └─ Q1b  Where are they?
                                                                             ├─ First contact, haven't seen it   → pitch
@@ -55,6 +58,9 @@ Then the variant's must-haves (ask only for what's missing):
 - **Standard:** who it's for, presented live or sent.
 - **Curation:** venue, occasion, audience, dates, minutes per visitor, languages, and the titles
   (never pick films yourself).
+- **Co-branded:** the organisation, the project, who sees it first, who might pay for it, what
+  they should do next, and the language. Find the logo and colours yourself from official sources,
+  then confirm them. Read `brand-kit/guides/cobranded-decks.md` first.
 - **Proposal:** the playbook's checklist: client, venue, dates, pods, **the price** (never guess
   it), payment terms, proposal number, and the language (most proposals are in Greek: `"lang": "el"`).
 
@@ -168,15 +174,21 @@ recommendation first.
 
 ---
 
-## 4. The three variants
+## 4. The four variants
 
 Starters (full examples) in `${CLAUDE_PLUGIN_ROOT}/brand-kit/templates/decks/`. Copy one,
-then rewrite it for the brief. Curation and proposal starters ship with `"draft": true`
+then rewrite it for the brief. Curation, co-branded and proposal starters ship with `"draft": true`
 (placeholders show highlighted); remove `draft` for the version that goes out.
 
 **Standard** (`standard.json`): 16:9, speaker density. Films described by theme only.
 
 **Curation** (`curation.json`): 16:9, reading density. The one place films are named (W1).
+
+**Co-branded** (`cobranded.json`): 16:9, reading density. Poetics layout and type, the partner's
+logo, colours and cover photo. Every page carries partner logo | line | POETICS. Set the `partner`
+block and the renderer derives the palette; never write custom CSS for a client. The storyline,
+image rules, copy rules (including Greek) and rights checks are in
+`brand-kit/guides/cobranded-decks.md`. One deck per organisation. HTML and PDF only.
 
 **Proposal** (`proposal.json`, `quote.json`): every proposal, offer and quote uses this variant
 (the `brand-proposals` skill is its entry point and follows the same steps). A **practical document**, modelled on the proposals
@@ -231,6 +243,8 @@ Proposals and standard decks that cite outside facts (press, awards, partners) g
 - **Closing (C1): one path, the email.** No buttons, no second option.
 - **Spacing guardrail.** Nothing within 72px below the wordmark, nothing overlapping, nothing
   crowding the footer. `--check` fails a deck that breaks it; fix it before delivering.
+- **Co-branded decks differ in three ways only:** the partner's colours, headings as labels without
+  a full stop, and photo credits beside the photos. Every other rule holds.
 - Light theme (off-white, never #FFFFFF) by default; no em dashes, exclamation marks or emoji;
   never invent a fact, figure, quote or price; never name a film outside a curation deck.
 
@@ -251,5 +265,6 @@ overlap problems, and lists filler pages. **Look at the images** before deliveri
 split the page, another template. Re-render after every fix.
 
 Deliver HTML + PDF + the sheet. A 16:9 HTML deck is a presenter (arrows, F fullscreen, N notes,
-T theme); an A4 HTML is a scrolling document. PPTX only for 16:9 decks someone must edit. Say
+T theme); an A4 HTML is a scrolling document. PPTX only for 16:9 decks someone must edit
+(not co-branded ones). Say
 what's still a placeholder.
